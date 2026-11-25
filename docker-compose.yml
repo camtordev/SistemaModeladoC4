@@ -1,0 +1,49 @@
+services:
+  interfaz:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      URL_BACKEND: http://backend:8000
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      CARPETA_TEMPORAL: /datos/temporal
+      URL_ANALIZADOR: http://analizador:8080
+      URL_GENERADOR: http://generador:8080
+      URL_BASE_DATOS: postgresql+psycopg://modelador:modelador@base_de_datos:5432/modelador
+    volumes:
+      - temporal:/datos/temporal
+    depends_on:
+      - analizador
+      - generador
+      - base_de_datos
+
+  analizador:
+    build: ./analizador
+    environment:
+      CARPETA_TEMPORAL: /datos/temporal
+    volumes:
+      - temporal:/datos/temporal:ro
+
+  generador:
+    image: plantuml/plantuml-server:jetty-v1.2026.10
+
+  base_de_datos:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: modelador
+      POSTGRES_PASSWORD: modelador
+      POSTGRES_DB: modelador
+    volumes:
+      - datos:/var/lib/postgresql
+      - ./base_de_datos/esquema.sql:/docker-entrypoint-initdb.d/esquema.sql:ro
+
+volumes:
+  temporal:
+  datos:

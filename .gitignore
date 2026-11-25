@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+vendor/
+node_modules/
+dist/
+pruebas/plantuml.jar
