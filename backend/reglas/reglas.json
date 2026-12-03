@@ -1,0 +1,247 @@
+{
+  "version": "6",
+  "claves": {
+    "APP_NAME": [],
+    "DB_CONNECTION": [],
+    "MAIL_MAILER": [
+      "MAIL_DRIVER"
+    ],
+    "CACHE_STORE": [
+      "CACHE_DRIVER"
+    ],
+    "QUEUE_CONNECTION": [],
+    "BROADCAST_CONNECTION": [
+      "BROADCAST_DRIVER"
+    ],
+    "SCOUT_DRIVER": []
+  },
+  "catalogo": [
+    {
+      "paquete": "alek13/slack",
+      "sistema": "Slack"
+    },
+    {
+      "paquete": "laravel/slack-notification-channel",
+      "sistema": "Slack"
+    },
+    {
+      "paquete": "laravel-notification-channels/microsoft-teams",
+      "sistema": "Microsoft Teams"
+    },
+    {
+      "paquete": "osa-eg/laravel-teams-notification",
+      "sistema": "Microsoft Teams"
+    },
+    {
+      "paquete": "laravel-notification-channels/google-chat",
+      "sistema": "Google Chat"
+    },
+    {
+      "paquete": "innoge/laravel-msgraph-mail",
+      "sistema": "Microsoft Graph"
+    },
+    {
+      "paquete": "onelogin/php-saml",
+      "sistema": "Proveedor de identidad SAML"
+    },
+    {
+      "paquete": "arietimmerman/laravel-scim-server",
+      "sistema": "Proveedor de identidad SCIM",
+      "direccion": "entrante"
+    },
+    {
+      "paquete": "league/flysystem-aws-s3-v3",
+      "sistema": "Amazon Web Services"
+    },
+    {
+      "paquete": "aws/aws-sdk-php",
+      "sistema": "Amazon Web Services"
+    },
+    {
+      "paquete": "rollbar/rollbar-laravel",
+      "sistema": "Rollbar"
+    },
+    {
+      "paquete": "symfony/mailgun-mailer",
+      "sistema": "Mailgun"
+    },
+    {
+      "paquete": "symfony/postmark-mailer",
+      "sistema": "Postmark"
+    },
+    {
+      "paquete": "laravel/mcp",
+      "sistema": "Clientes MCP",
+      "direccion": "entrante"
+    },
+    {
+      "paquete": "resend/resend-laravel",
+      "sistema": "Resend"
+    },
+    {
+      "paquete": "stripe/stripe-php",
+      "sistema": "Stripe"
+    },
+    {
+      "paquete": "sentry/sentry-laravel",
+      "sistema": "Sentry"
+    },
+    {
+      "paquete": "socialiteproviders/*",
+      "sistema": "*"
+    },
+    {
+      "paquete": "pusher/pusher-php-server",
+      "sistema": "Pusher",
+      "condicion": "difusion_pusher_o_clase_pusher"
+    },
+    {
+      "paquete": "jwilsson/spotify-web-api-php",
+      "sistema": "Spotify"
+    },
+    {
+      "paquete": "algolia/algoliasearch-client-php",
+      "sistema": "Algolia"
+    },
+    {
+      "paquete": "meilisearch/meilisearch-php",
+      "sistema": "Meilisearch"
+    },
+    {
+      "paquete": "laravel/nightwatch",
+      "sistema": "Laravel Nightwatch"
+    },
+    {
+      "paquete": "marcreichel/igdb-laravel",
+      "sistema": "IGDB"
+    },
+    {
+      "paquete": "google/apiclient",
+      "sistema": "Google"
+    }
+  ],
+  "carpetas_genericas": [
+    "app",
+    "src",
+    "Http",
+    "Controllers",
+    "Livewire",
+    "Console",
+    "Commands",
+    "Services",
+    "Helpers",
+    "Providers",
+    "Jobs",
+    "Actions",
+    "Models",
+    "Middleware",
+    "Support",
+    "Utils",
+    "Repositories",
+    "Tools",
+    "Mcp",
+    "Api",
+    "New",
+    "Webhook",
+    "Webhooks",
+    "Rules"
+  ],
+  "archivos_config_genericos": [
+    "app",
+    "auth",
+    "broadcasting",
+    "cache",
+    "cors",
+    "database",
+    "filesystems",
+    "hashing",
+    "logging",
+    "mail",
+    "queue",
+    "sanctum",
+    "services",
+    "session",
+    "view",
+    "constants"
+  ],
+  "sufijos_tecnicos": [
+    "Controller",
+    "Service",
+    "Client",
+    "Helper",
+    "Job",
+    "Command",
+    "Repository",
+    "Provider",
+    "Validator",
+    "Manager",
+    "Adapter",
+    "Api"
+  ],
+  "canales_excluidos": {
+    "prefijos": [
+      "toMail"
+    ],
+    "metodos": [
+      "toArray",
+      "toDatabase",
+      "toBroadcast"
+    ]
+  },
+  "discos": {
+    "sftp": {
+      "paquete": "league/flysystem-sftp-v3",
+      "sistema": "Servidor SFTP"
+    },
+    "dropbox": {
+      "paquete": "spatie/flysystem-dropbox",
+      "sistema": "Dropbox"
+    },
+    "webdav": {
+      "paquete": "league/flysystem-webdav",
+      "sistema": "Servidor WebDAV"
+    }
+  },
+  "palabras_genericas": [
+    "servidor",
+    "servidores",
+    "proveedor",
+    "proveedores",
+    "aplicacion",
+    "clientes",
+    "plataformas",
+    "webhook"
+  ],
+  "frameworks_cliente": [
+    "react",
+    "vue",
+    "svelte",
+    "@angular/core"
+  ],
+  "tecnologias_web": {
+    "livewire/livewire": "Livewire",
+    "inertiajs/inertia-laravel": "Inertia"
+  },
+  "motores": {
+    "mysql": "MySQL",
+    "mariadb": "MariaDB",
+    "pgsql": "PostgreSQL",
+    "sqlite": "SQLite",
+    "sqlsrv": "SQL Server"
+  },
+  "servidores_contenedor": [
+    "redis",
+    "memcached",
+    "beanstalkd"
+  ],
+  "servidores_busqueda": {
+    "meilisearch": "Meilisearch"
+  },
+  "entradas_aplicacion": [
+    "app",
+    "main"
+  ],
+  "servidores_websocket": {
+    "laravel-echo-server": "Laravel Echo Server"
+  }
+}
