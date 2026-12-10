@@ -74,7 +74,8 @@ export default function ListaElementos({ elementos }) {
                 <td className="font-mono text-[13px] break-all">
                   {e.evidencia.slice(0, 3).map((ev, j) => (
                     <div key={j}>
-                      {ev.ruta}{ev.linea ? `:${ev.linea}` : ''} <span className="font-sans text-suave">{ev.detalle}</span>
+                      {ev.ruta}{ev.linea ? `:${ev.linea}` : ''}{' '}
+                      <span className="font-sans text-suave">{ev.detalle}</span>
                     </div>
                   ))}
                   {e.evidencia.length > 3 && <div className="font-sans text-suave">y {e.evidencia.length - 3} más</div>}
@@ -84,7 +85,8 @@ export default function ListaElementos({ elementos }) {
           </tbody>
         </table>
       </div>
-      <p className="text-[13px] text-suave">Las reglas y sus listas están en el archivo de configuración del sistema.</p>
+      <p className="text-[13px] text-suave">Las reglas y sus listas están en el archivo de configuración del sistema.
+      </p>
     </>
   )
 }

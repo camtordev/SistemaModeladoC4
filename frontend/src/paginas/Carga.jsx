@@ -141,7 +141,8 @@ export default function Carga({ onAnalizado }) {
               <Comprobacion correcta={megas <= TAMANO_MAXIMO}>
                 <span>{tamano} MB de un máximo de {TAMANO_MAXIMO} MB</span>
                 <div aria-hidden="true" className="h-1.5 rounded-sm bg-linea overflow-hidden">
-                  <div className="h-full bg-marca" style={{ width: `${Math.min(100, megas / TAMANO_MAXIMO * 100)}%` }} />
+                  <div className="h-full bg-marca"
+                    style={{ width: `${Math.min(100, megas / TAMANO_MAXIMO * 100)}%` }} />
                 </div>
               </Comprobacion>
             </div>
