@@ -1,1 +1,97 @@
 @import "tailwindcss";
+/* Fuentes incluidas en la compilación: la interfaz funciona sin internet. */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-tinta: #16202b;
+  --color-suave: #4a5562;
+  --color-fondo: #f3f5f7;
+  --color-borde: #d5dae0;
+  --color-linea: #e3e7eb;
+  --color-marca: #1168bd;
+  --color-marca-oscura: #08427b;
+}
+
+@layer base {
+  body { background: var(--color-fondo); color: var(--color-tinta); }
+  a { color: #0d569c; }
+  a:hover { color: var(--color-marca-oscura); }
+  :focus-visible { outline: 2px solid var(--color-marca); outline-offset: 2px; }
+  summary, button:not(:disabled) { cursor: pointer; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #c3cad2;
+    background: #fff; color: var(--color-tinta); font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: background-color .15s, border-color .15s, transform .1s;
+  }
+  .btn:hover { background: #eef2f6; border-color: #9aa4af; color: var(--color-tinta); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn-p, .btn-p:hover { color: #fff; border-color: var(--color-marca); background: var(--color-marca); }
+  .btn-p:hover:not(:disabled) { background: #0d569c; border-color: #0d569c; }
+
+  .nav button {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
+    border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--color-suave);
+    text-align: left; transition: background-color .15s;
+  }
+  .nav button:hover { background: #eef2f6; color: var(--color-tinta); }
+  .nav button[aria-current] { background: #e3eef9; color: var(--color-marca-oscura); font-weight: 600; }
+
+  .seg {
+    display: flex; gap: 2px; padding: 3px; background: #fff;
+    border: 1px solid var(--color-borde); border-radius: 8px;
+  }
+  .seg button {
+    min-height: 40px; padding: 0 18px; border-radius: 5px; color: var(--color-suave);
+    font-size: 14px; font-weight: 600;
+  }
+  .seg button[aria-selected="true"] { background: var(--color-tinta); color: #fff; }
+
+  .titulo { font-size: 30px; line-height: 1.2; font-weight: 600; }
+  .tarjeta { background: #fff; border: 1px solid var(--color-borde); border-radius: 10px; }
+
+  .hoja {
+    background-color: #fff;
+    background-image: linear-gradient(#edf1f5 1px, transparent 1px),
+      linear-gradient(90deg, #edf1f5 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1px solid var(--color-tinta); border-radius: 4px;
+  }
+
+  .rotulo th, .rotulo td {
+    border: 1px solid var(--color-tinta); padding: 6px 10px; font-size: 12px;
+    text-align: left; background: #fff;
+  }
+
+  .tabla {
+    width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; background: #fff;
+    border: 1px solid var(--color-borde); border-radius: 10px; font-size: 14px;
+  }
+  .tabla th, .tabla td {
+    padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-linea);
+  }
+  .tabla thead th { border-bottom-color: var(--color-tinta); font-weight: 600; }
+  .tabla tbody tr:last-child > * { border-bottom: none; }
+
+  .tabla-simple { width: 100%; font-size: 14px; border-collapse: separate; border-spacing: 0; }
+  .tabla-simple th, .tabla-simple td {
+    padding: 10px 0; text-align: left; border-bottom: 1px solid var(--color-linea);
+  }
+  .tabla-simple thead th { border-bottom-color: var(--color-tinta); }
+  .tabla-simple tfoot tr > * { border-bottom: none; border-top: 1px solid var(--color-tinta); font-weight: 600; }
+  .tabla-simple tr > :last-child { text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
