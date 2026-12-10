@@ -1,34 +1,55 @@
 # Modelador C4
 
-Genera los diagramas C4 de Contexto y de Contenedor de un proyecto Laravel 12 a partir de su código fuente.
+Genera los diagramas C4 de Contexto y de Contenedor de un proyecto Laravel 12 a partir de su código fuente. El código se lee sin ejecutarlo ni modificarlo.
 
-## Ejecutar
+## Inicializar
+
+Solo se necesita [Docker](https://www.docker.com/) con Docker Compose. La primera vez requiere internet para descargar las imágenes y las dependencias.
 
 ```
+git clone https://github.com/camtordev/SistemaModeladoC4.git
+cd SistemaModeladoC4
 docker compose up --build
 ```
 
-Abrir http://localhost:5173 y seleccionar la carpeta del proyecto.
+Abrir http://localhost:5173.
 
-| Servicio | Carpeta | Puerto |
-|---|---|---|
-| interfaz | frontend | 5173 |
-| backend | backend | 8000 |
-| analizador | analizador | interno (8080) |
-| generador | imagen plantuml/plantuml-server | interno (8080) |
-| base_de_datos | base_de_datos | interno (5432) |
-
-## Pruebas
-
-| Ciclo | Comando |
+| Acción | Comando |
 |---|---|
-| C1, C3, C4, C5 (backend) | `cd backend && pip install -r requirements-dev.txt && python -m pytest pruebas` |
-| C2 (analizador) | `cd analizador && composer install && php pruebas/ejecutar.php` |
-| C6 (interfaz) | `cd frontend && npm ci && npm test && npm run lint && npm run build` |
+| Ejecutar en segundo plano | `docker compose up --build -d` |
+| Ver los mensajes del backend | `docker compose logs -f backend` |
+| Detener (conserva el historial) | `docker compose down` |
+| Detener y borrar el historial | `docker compose down -v` |
 
-Las pruebas del backend que necesitan el analizador, PostgreSQL o PlantUML se omiten si esos servicios no están disponibles:
-- `URL_ANALIZADOR` (por defecto http://127.0.0.1:8081): `CARPETA_TEMPORAL=/tmp/pruebas-c4 php -S 127.0.0.1:8081 analizador/public/index.php`
-- `URL_BASE_DATOS_PRUEBAS` (por defecto postgresql+psycopg://modelador:modelador@localhost:5432/modelador_pruebas): base con las tablas de `base_de_datos/esquema.sql`
-- `URL_GENERADOR` (servidor de PlantUML) o `PLANTUML_JAR` (plantuml-1.2026.10.jar; por defecto backend/pruebas/plantuml.jar)
+## Uso
 
-Las pruebas de C3 usan los datos de `backend/pruebas/proyectos/*.json`, generados con `python -m pruebas.proyectos.generar <carpeta> <nombre>`. Falta `restaurante.json`: se genera con el proyecto propio.
+1. En **Nuevo análisis**, elegir la carpeta raíz de un proyecto Laravel, sin comprimir.
+2. Pulsar **Analizar proyecto**.
+3. Revisar los diagramas de Contexto y de Contenedor, y ver de dónde sale cada elemento.
+4. Si hace falta, editar el código PlantUML. Cada cambio se guarda como una versión nueva.
+5. Descargar el diagrama en SVG o su código PlantUML.
+
+Los análisis anteriores quedan en **Historial**.
+
+## Cómo funciona
+
+1. La interfaz selecciona los archivos analizables (PHP, `composer.json`, `package.json`, `vite.config.*`, `.env` y `.env.example`) y los envía al backend. No envía `vendor`, `node_modules` ni `tests`.
+2. El backend valida el proyecto (máximo 50 MB), lee las versiones de Laravel y PHP y guarda los archivos en una carpeta temporal.
+3. El analizador recorre el código PHP y devuelve clases, llamadas, rutas y configuración.
+4. El backend aplica las reglas de identificación para reconocer el sistema, las personas, los sistemas externos y los contenedores, y registra la evidencia de cada uno.
+5. Con esos elementos genera el código PlantUML, que el generador convierte en SVG.
+6. El análisis se guarda en PostgreSQL y la carpeta temporal se borra.
+
+De los archivos `.env` solo se leen las claves permitidas, y no se guardan en disco. El catálogo de paquetes y las listas que usan las reglas están en `backend/reglas/reglas.json`, que se puede ampliar sin modificar el código.
+
+## Servicios
+
+| Servicio | Carpeta | Tecnología | Puerto |
+|---|---|---|---|
+| interfaz | `frontend` | React, Vite y Tailwind CSS | 5173 |
+| backend | `backend` | Python y FastAPI | 8000 |
+| analizador | `analizador` | PHP y PHP-Parser | interno |
+| generador | imagen `plantuml/plantuml-server` | PlantUML | interno |
+| base_de_datos | `base_de_datos` | PostgreSQL | interno |
+
+La documentación de la API está en http://localhost:8000/docs.
